@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Demo – To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>📝 JavaScript To-Do List Demo</h2>
+  <p>Type a task and click "Add Task" to see JavaScript in action.</p>
+
+  <div class="input-section">
+    <input id="taskInput" placeholder="Enter a task...">
+    <button onclick="addTask()">Add Task</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    function addTask() {
+      const taskText = document.getElementById("taskInput").value.trim();
+      if (taskText === "") return alert("Please enter a task!");
+
+      const li = document.createElement("li");
+      li.textContent = taskText;
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "✕";
+      deleteBtn.classList.add("delete-btn");
+      deleteBtn.onclick = () => li.remove();
+
+      li.appendChild(deleteBtn);
+      document.getElementById("taskList").appendChild(li);
+
+      document.getElementById("taskInput").value = "";
+    }
+  </script>
+</body>
+</html>
